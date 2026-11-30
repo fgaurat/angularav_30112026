@@ -1,0 +1,31 @@
+<h2>todo-list</h2>
+
+
+
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>id</th>
+      <th>userId</th>
+      <th>title</th>
+      <th>completed</th>
+      <th></th>
+    </tr>
+  </thead>
+
+
+  <tbody>
+    @for(todo of todos;track todo.id){
+      <tr>
+        <td>{{ todo.id }}</td>
+        <td>{{ todo.userId }}</td>
+        <td>{{ todo.title }}</td>
+        <td>{{ todo.completed }}</td>
+        <td></td>
+      </tr>
+
+    }
+
+  </tbody>
+</table>

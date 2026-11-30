@@ -1,0 +1,10 @@
+<h1>{{ title() }}</h1>
+
+
+firstName: {{ firstName }}
+
+<br>
+<!-- <input [value]="firstName" (keyup)="onChangeValue($event)"/> -->
+<input [(ngModel)] = "firstName" />
+
+<app-counter [initValue]=12/>
