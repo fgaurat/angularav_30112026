@@ -1,1 +1,43 @@
-<p>todo-form works!</p>
+
+<h2>Todo Form</h2>
+
+
+
+<form (ngSubmit)="submit()" #todoForm="ngForm">
+
+  todoForm:
+
+    todoForm.valid: {{todoForm.valid}}<br/>
+    todoForm.invalid: {{todoForm.invalid}}<br/>
+    todoForm.dirty: {{todoForm.dirty}}<br/>
+    todoForm.pristine: {{todoForm.pristine}}<br/>
+
+  <div class="mb-3">
+    <label for="title" class="form-label">Todo title</label>
+    <input [(ngModel)]="todoFormModel.title" required #todoTitle="ngModel" type="text" class="form-control" id="title" name="title" >
+
+
+    @if(todoTitle.invalid && todoTitle.dirty){
+      <div class="alert alert-danger">
+        Le titre est requis !
+      </div>
+    }
+    todoFormModel.title<br/>
+    valid: {{todoTitle.valid}}<br/>
+    invalid: {{todoTitle.invalid}}<br/>
+    dirty: {{todoTitle.dirty}}<br/>
+    pristine: {{todoTitle.pristine}}<br/>
+    touched: {{todoTitle.touched}}<br/>
+    untouched: {{todoTitle.untouched}}<br/>
+  </div>
+
+
+  <div class="mb-3 form-field">
+    <input type="checkbox" id="completed" name="completed" class="check" [(ngModel)]="todoFormModel.completed">
+    <label for="completed">Completed</label>
+  </div>
+  <button type="submit" class="btn-solid theme-primary" [disabled] = "todoForm.invalid" >Submit</button>
+</form>
+
+
+

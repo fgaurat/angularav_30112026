@@ -10,19 +10,25 @@
       <th>userId</th>
       <th>title</th>
       <th>completed</th>
+      <th>check completed</th>
       <th></th>
     </tr>
   </thead>
 
 
   <tbody>
-    @for(todo of todos;track todo.id){
+    @for(todo of todos$ | async;track todo.id){
       <tr>
         <td>{{ todo.id }}</td>
         <td>{{ todo.userId }}</td>
         <td>{{ todo.title }}</td>
         <td>{{ todo.completed }}</td>
-        <td></td>
+        <td><input type="checkbox" class="check" [(ngModel)]="todo.completed" aria-label="completed todo" /></td>
+        <td>
+
+          <button type="button" class="btn-solid theme-danger" (click)="delete(todo)">Delete</button>
+
+        </td>
       </tr>
 
     }

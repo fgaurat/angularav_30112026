@@ -18,4 +18,8 @@ export class App {
   //   console.log(value)
   //   this.firstName = value
   // }
+
+  doclick(event:Event){
+      event.preventDefault()
+  }
 }
