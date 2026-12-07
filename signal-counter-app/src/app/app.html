@@ -1,0 +1,27 @@
+
+<h1>Hello, {{ title() }}</h1>
+
+
+count: {{ count() }}
+<br>
+count2: {{ count2() }}
+<br>
+doubleCount: {{ doubleCount() }}
+<br>
+
+
+<button (click)="setTo12()">setTo12</button>
+<br>
+<button (click)="inc()">inc</button>
+<br>
+<button (click)="inc2()">inc2</button>
+<br>
+<app-hello-output (sayHello)="onSayHello($event)"/>
+
+<app-hello-input [name]="name"/>
+<app-hello-input [name]="nameSignal()"/>
+
+<hr>
+nameSignal: {{ nameSignal() }}
+<br>
+<app-hello-model [(name)]="nameSignal"/>

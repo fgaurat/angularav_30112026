@@ -32,6 +32,7 @@ export class TodoEffect {
           return action;
         }),
         map((action:ReturnType<typeof deleteTodo>)=>deleteTodoSuccess({todo:action.todo}))
+        // map((action:ReturnType<typeof deleteTodo>)=>loadTodos())
 
       )
   })
