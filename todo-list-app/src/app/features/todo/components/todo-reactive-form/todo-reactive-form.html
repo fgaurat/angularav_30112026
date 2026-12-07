@@ -1,1 +1,30 @@
-<p>todo-reactive-form works!</p>
+<h2>Todo: Reactive form</h2>
+
+
+<form [formGroup]="todoForm" (ngSubmit)="submit()">
+
+  <pre>
+
+    todoForm.valid: {{ todoForm.valid }}
+    todoForm.invalid: {{ todoForm.invalid }}
+  </pre>
+  <div class="mb-3">
+    <label for="title" class="form-label">Todo title</label>
+    <input required type="text" class="form-control" id="title" name="title" formControlName="title">
+
+    @let title = todoForm.controls.title;
+
+    @if(title.invalid && title.dirty){
+      <div class="alert alert-danger">
+        Title required !
+      </div>
+    }
+  </div>
+
+
+  <div class="mb-3 form-field">
+    <input type="checkbox" id="completed2" name="completed" class="check" formControlName="completed">
+    <label for="completed2">Completed</label>
+  </div>
+  <button type="submit" class="btn-solid theme-primary" [disabled]="todoForm.invalid">Submit</button>
+</form>

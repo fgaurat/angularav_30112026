@@ -1,0 +1,37 @@
+<h2>todo-list</h2>
+
+
+
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>id</th>
+      <th>userId</th>
+      <th>title</th>
+      <th>completed</th>
+      <th>check completed</th>
+      <th></th>
+    </tr>
+  </thead>
+
+
+  <tbody>
+    @for(todo of todoList();track todo.id){
+      <tr>
+        <td>{{ todo.id }}</td>
+        <td>{{ todo.userId }}</td>
+        <td>{{ todo.title }}</td>
+        <td>{{ todo.completed }}</td>
+        <td><input type="checkbox" class="check" [(ngModel)]="todo.completed" aria-label="completed todo" /></td>
+        <td>
+
+          <button type="button" class="btn-solid theme-danger" (click)="delete(todo)">Delete</button>
+
+        </td>
+      </tr>
+
+    }
+
+  </tbody>
+</table>

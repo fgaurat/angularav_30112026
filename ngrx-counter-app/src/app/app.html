@@ -1,0 +1,12 @@
+<h1>{{ title() }}</h1>
+
+name:{{ count().name }}
+firstName:{{ count().firstName }}
+
+<button id="increment" (click)="increment()">Increment</button>
+
+    <div>Current Count: {{ count().cpt }}</div>
+
+    <button id="decrement" (click)="decrement()">Decrement</button>
+
+    <button id="reset" (click)="reset()">Reset Counter</button>
