@@ -1,4 +1,13 @@
-import { Component, computed, effect, Signal, signal, untracked, WritableSignal } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  Signal,
+  signal,
+  untracked,
+  WritableSignal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { HelloOutput } from './hello-output/hello-output';
 import { HelloInput } from './hello-input/hello-input';
 import { HelloModel } from './hello-model/hello-model';
@@ -7,41 +16,37 @@ import { HelloModel } from './hello-model/hello-model';
   selector: 'app-root',
   imports: [HelloOutput, HelloInput, HelloModel],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './app.css',
 })
 export class App {
   protected readonly title = signal('signal-counter-app');
-  readonly count:WritableSignal<number> = signal(0);
-  readonly count2:WritableSignal<number> = signal(100);
-  readonly doubleCount:Signal<number> = computed(()=>this.count()*2);
+  readonly count: WritableSignal<number> = signal(0);
+  readonly count2: WritableSignal<number> = signal(100);
+  readonly doubleCount: Signal<number> = computed(() => this.count() * 2);
 
-  readonly nameSignal:Signal<string> = signal('Fred Signal')
-  readonly name = 'Fred'
+  readonly nameSignal: Signal<string> = signal('Fred Signal');
+  readonly name = 'Fred';
 
-
-  setTo12(){
+  setTo12() {
     this.count.set(12);
   }
 
-  inc(){
-    this.count.update(value => value+1);
+  inc() {
+    this.count.update((value) => value + 1);
   }
 
-  inc2(){
-    this.count2.update(value => value+1);
+  inc2() {
+    this.count2.update((value) => value + 1);
   }
 
-  constructor(){
-
-    effect(()=>{
-      console.log(`count: ${this.count()}, count2: ${untracked(this.count2)}`)
-    })
+  constructor() {
+    effect(() => {
+      console.log(`count: ${this.count()}, count2: ${untracked(this.count2)}`);
+    });
   }
 
-  onSayHello(name:string){
-    console.log("hello",name);
-
+  onSayHello(name: string) {
+    console.log('hello', name);
   }
-
-
 }
