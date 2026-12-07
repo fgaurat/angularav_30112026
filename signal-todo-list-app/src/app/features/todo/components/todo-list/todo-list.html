@@ -1,0 +1,31 @@
+
+completed todos: {{ completedTodos().length }}
+<table class="table">
+
+  <thead>
+    <tr>
+      <td>id</td>
+      <td>title</td>
+      <td>completed</td>
+      <td></td>
+    </tr>
+  </thead>
+  <tbody>
+
+    @for(todo of todos();track todo.id){
+      <tr>
+        <td>{{ todo.id }}</td>
+        <td>{{ todo.title }}</td>
+        <td>{{ todo.completed }}</td>
+        <td>
+          <button class="btn-solid theme-danger" (click)="delete(todo)">
+            Delete
+          </button>
+        </td>
+      </tr>
+
+    }
+  </tbody>
+
+
+</table>

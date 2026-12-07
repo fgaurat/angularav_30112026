@@ -1,0 +1,24 @@
+<h2>Todo: Signal form</h2>
+
+
+<!-- <form (submit)="submit($event)"> -->
+<form [formRoot]="todoForm">
+
+  <div class="mb-3">
+    <label for="title" class="form-label">Todo title</label>
+    <input type="text" class="form-control" id="title" [formField]="todoForm.title">
+
+    @if(todoForm.title().required() && todoForm.title().touched()){
+    @for (error of todoForm.title().errors(); track error.kind) {
+      <div class="invalid-feedback d-block">{{ error.message }}</div>
+    }
+  }
+  </div>
+
+
+  <div class="mb-3 form-field">
+    <input type="checkbox" id="completed2" class="check" [formField]="todoForm.completed">
+    <label for="completed2">Completed</label>
+  </div>
+  <button type="submit" class="btn-solid theme-primary" [disabled]="todoForm().invalid()">Submit</button>
+</form>

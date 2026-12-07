@@ -11,10 +11,20 @@ import {
 import { HelloOutput } from './hello-output/hello-output';
 import { HelloInput } from './hello-input/hello-input';
 import { HelloModel } from './hello-model/hello-model';
+import { httpResource } from '@angular/common/http';
+import { CounterInc } from './counter-inc/counter-inc';
+import { CounterShow } from './counter-show/counter-show';
+
+interface Todo {
+  userId: number;
+  id: number;
+  title: string;
+  completed: boolean;
+}
 
 @Component({
   selector: 'app-root',
-  imports: [HelloOutput, HelloInput, HelloModel],
+  imports: [HelloOutput, HelloInput, HelloModel, CounterInc, CounterShow],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.css',
@@ -27,6 +37,8 @@ export class App {
 
   readonly nameSignal: Signal<string> = signal('Fred Signal');
   readonly name = 'Fred';
+
+  readonly todos = httpResource<Todo[]>(() => 'http://localhost:3000/todos')
 
   setTo12() {
     this.count.set(12);

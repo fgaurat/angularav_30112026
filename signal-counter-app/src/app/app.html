@@ -1,4 +1,3 @@
-
 <h1>Hello, {{ title() }}</h1>
 
 
@@ -16,12 +15,36 @@ doubleCount: {{ doubleCount() }}
 <br>
 <button (click)="inc2()">inc2</button>
 <br>
-<app-hello-output (sayHello)="onSayHello($event)"/>
+<app-hello-output (sayHello)="onSayHello($event)" />
 
-<app-hello-input [name]="name"/>
-<app-hello-input [name]="nameSignal()"/>
+<app-hello-input [name]="name" />
+<app-hello-input [name]="nameSignal()" />
 
 <hr>
 nameSignal: {{ nameSignal() }}
 <br>
-<app-hello-model [(name)]="nameSignal"/>
+<app-hello-model [(name)]="nameSignal" />
+<hr>
+
+<h2>
+  Counter components
+</h2>
+
+<app-counter-inc/> - <app-counter-show/>
+
+
+
+
+<hr>
+
+@if (todos.hasValue()) {
+<ul>
+  @for(todo of todos.value();track todo.id){
+  <li>{{ todo.title }}</li>
+  }
+</ul>
+} @else if (todos.error()) {
+<div>Could not load todo information</div>
+} @else if (todos.isLoading()) {
+<div>Loading todos...</div>
+}
