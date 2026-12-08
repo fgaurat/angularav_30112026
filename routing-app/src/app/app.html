@@ -1,0 +1,31 @@
+<h1>{{ title() }}</h1>
+<nav>
+  <a routerLink="/page-01">Page 01</a>
+  <br>
+  <a routerLink="/page-02">Page 02</a>
+  <br>
+  <a routerLink="/page-03">Page 03 vide</a>
+  <br>
+  <a routerLink="/page-03/Fred">Page 03</a>
+  <br>
+
+
+  @if(keycloakService.isLoggedIn){
+    <a routerLink="/page-04">Page 04 resolver</a>
+  }
+  <br>
+  @if(keycloakService.isLoggedIn){
+    Hello {{ keycloakService.username }}
+    <button (click)="keycloakService.logout()">Déconnexion</button>
+    <textarea>{{ keycloakService.token }}</textarea>
+  }
+  @else {
+    <button (click)="keycloakService.login()">login</button>
+  }
+</nav>
+
+
+
+
+
+<router-outlet />
